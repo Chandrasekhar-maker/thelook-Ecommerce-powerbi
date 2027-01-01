@@ -1,0 +1,184 @@
+table clean_order_items
+	lineageTag: 549e7274-30e8-48c3-b29e-20aa4940eb75
+
+	measure Revenue = CALCULATE(sum(clean_order_items[sale_price]),Not clean_order_items[status] IN {"Returned","cancelled"})
+		lineageTag: bcd74b6d-5438-47e5-946d-ccd53d3f53f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'total orders' = CALCULATE(DISTINCTCOUNT(clean_order_items[order_id]),NOT clean_order_items[status] In{"returned","cancelled"})
+		formatString: 0
+		lineageTag: e1cd09ee-9712-4187-9091-13997e38245a
+
+	measure 'Avg Order Value' = DIVIDE([Revenue], [Total Orders])
+		lineageTag: e171b804-cdfd-40e3-b3d9-9d89601a59e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'total cost' = CALCULATE(sumx(clean_order_items,RELATED(clean_products[cost])),NOT clean_order_items[status] In {"Returned","cancelled"})
+		lineageTag: ed2f48f4-2a10-4bee-b8b9-d7b3cd3cc517
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure profit = [Revenue]-[total cost]
+		lineageTag: 7576e514-aba3-43c3-b5f2-60c71023ba4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'profit margin' = DIVIDE([profit],[Revenue])
+		lineageTag: b6ef1a28-405a-421e-8be9-6a8a125b09b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Last Month' =
+			
+			CALCULATE(
+			    [Revenue],
+			    DATEADD('Date'[Date], -1, MONTH)
+			)
+		lineageTag: 76d0dbac-c9c0-4398-a2ec-591d39c0805f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MoM Growth %' =
+			
+			DIVIDE(
+			    [Revenue] - [Revenue Last Month],
+			    [Revenue Last Month]
+			)
+		lineageTag: ac6556c6-7305-4765-85e4-08657cc1f430
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Returned items' = CALCULATE( COUNTROWS(clean_order_items),clean_order_items[status]="Returned")
+		formatString: 0
+		lineageTag: 3b07adca-7e7b-46e6-811b-e6181f1cae63
+
+	measure 'Return Rate' =
+			
+			DIVIDE(
+			    [Returned Items],
+			    CALCULATE(
+			        COUNTROWS(clean_order_items),
+			        clean_order_items[status] IN { "Complete", "Returned" }
+			    )
+			)
+		lineageTag: 200e4d2f-9800-40e8-b771-f9abc2ec1884
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Customers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(clean_order_items[user_id]),
+			    NOT clean_order_items[status] IN { "Cancelled", "Returned" }
+			)
+		formatString: 0
+		lineageTag: 0e870d97-9be4-4a17-afc9-dacd509a8a64
+
+	measure 'Revenue per Customer' = DIVIDE([Revenue], [Total Customers])
+		lineageTag: ae4ecb84-53c5-4be2-9f8e-3dae739f0271
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: dde76a2a-6477-4471-a9b7-bf04f8e34db3
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 37a5f459-f68d-49f9-a510-0431c62506e4
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e6c0001-22f5-4bbe-a5cb-2751fd9350c4
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 81d8ad37-6f89-402c-9af3-dc9e005f5435
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column sale_price
+		dataType: double
+		lineageTag: a29146f8-1445-4aca-8e35-bc190dd1a8c0
+		summarizeBy: sum
+		sourceColumn: sale_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b80e2cc6-cbce-4764-bb5d-4e83d72292a3
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column shipped_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e912e6ad-026a-47e9-bd40-b3214a323879
+		summarizeBy: none
+		sourceColumn: shipped_date
+
+		variation Variation
+			isDefault
+			relationship: f17d6ea5-2764-4799-90d3-54a55c4bf0a5
+			defaultHierarchy: LocalDateTable_8b53dd7b-ab8b-48fe-9ee6-0971594cf547.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column delivered_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3ac8e788-262e-4e48-b335-d9e6eb70721f
+		summarizeBy: none
+		sourceColumn: delivered_date
+
+		variation Variation
+			isDefault
+			relationship: 1c789560-e1b0-46de-8caf-3b6940c3c404
+			defaultHierarchy: LocalDateTable_a7fa5eaf-fc01-414c-8d6a-47e35ba3c385.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition clean_order_items = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "theLook_ecommerce"),
+				    public_clean_order_items = Source{[Schema="public",Item="clean_order_items"]}[Data]
+				in
+				    public_clean_order_items
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

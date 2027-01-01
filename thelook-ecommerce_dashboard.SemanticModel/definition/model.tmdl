@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["clean_users","clean_products","clean_order_items"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table clean_users
+ref table DateTableTemplate_78219d92-f225-41fc-92b7-90ae4c901702
+ref table LocalDateTable_b3cf93c0-45ab-497e-b728-77dd11139464
+ref table clean_products
+ref table clean_order_items
+ref table LocalDateTable_8b53dd7b-ab8b-48fe-9ee6-0971594cf547
+ref table LocalDateTable_a7fa5eaf-fc01-414c-8d6a-47e35ba3c385
+ref table Date
+
+ref cultureInfo en-US
+

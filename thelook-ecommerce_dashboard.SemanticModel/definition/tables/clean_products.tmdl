@@ -1,0 +1,77 @@
+table clean_products
+	lineageTag: fe779809-9f2d-42bb-ab37-de8330520b07
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2059d380-0ce9-41b3-85f6-e4b168588b52
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 12692a71-0c2d-4cc3-b7da-bc8f54f73863
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: c67e5eaf-46ab-4f85-8c5a-9862911a04e6
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 7028b1d8-0aaa-4e90-8526-c4031e9de6cb
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: c72e6b9b-b510-4b33-8e0e-d7d2b224f4ad
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost
+		dataType: double
+		lineageTag: f1e27801-c60c-43e5-9bc9-85fa0a7d268f
+		summarizeBy: none
+		sourceColumn: cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column retail_price
+		dataType: double
+		lineageTag: 03a9e651-ce1a-4eab-8d54-775b1a26861b
+		summarizeBy: none
+		sourceColumn: retail_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition clean_products = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "theLook_ecommerce"),
+				    public_clean_products = Source{[Schema="public",Item="clean_products"]}[Data]
+				in
+				    public_clean_products
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

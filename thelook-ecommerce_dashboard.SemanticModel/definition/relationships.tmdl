@@ -1,0 +1,27 @@
+relationship aa1e1770-4cea-469a-b7a6-fbd20ce387c9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: clean_users.signup_data
+	toColumn: LocalDateTable_b3cf93c0-45ab-497e-b728-77dd11139464.Date
+
+relationship f17d6ea5-2764-4799-90d3-54a55c4bf0a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: clean_order_items.shipped_date
+	toColumn: LocalDateTable_8b53dd7b-ab8b-48fe-9ee6-0971594cf547.Date
+
+relationship 1c789560-e1b0-46de-8caf-3b6940c3c404
+	joinOnDateBehavior: datePartOnly
+	fromColumn: clean_order_items.delivered_date
+	toColumn: LocalDateTable_a7fa5eaf-fc01-414c-8d6a-47e35ba3c385.Date
+
+relationship 9ebff7a9-ab0d-0ae0-9365-298b08993ff7
+	fromColumn: clean_order_items.product_id
+	toColumn: clean_products.id
+
+relationship b1984802-66f0-3997-cce5-41cae058f9bc
+	fromColumn: clean_order_items.user_id
+	toColumn: clean_users.id
+
+relationship 00acd15e-cba8-6077-4bfb-2a1d15af95cf
+	fromColumn: clean_order_items.order_date
+	toColumn: Date.Date
+
